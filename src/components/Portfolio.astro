@@ -1,0 +1,107 @@
+---
+import { ChevronRight, Code2, Globe2, GraduationCap, Laptop } from 'lucide-astro';
+
+const projects = [
+  {
+    title: "Z-Commerce Engine",
+    category: "Industrial Solution",
+    desc: "Sistem e-commerce berbasis Next.js 14 dengan optimasi Core Web Vitals 100/100.",
+    stack: ["Next.js", "Tailwind v4", "PostgreSQL"],
+    icon: Globe2,
+    status: "Production",
+    color: "text-z-blue"
+  },
+  {
+    title: "Expert System Diagnosa",
+    category: "Mentorship Program",
+    desc: "Aplikasi logika pakar menggunakan algoritma Forward Chaining untuk klasifikasi medis.",
+    stack: ["React", "Laravel", "MySQL"],
+    icon: GraduationCap,
+    status: "Completed",
+    color: "text-z-magenta"
+  },
+  {
+    title: "Fintech Dashboard",
+    category: "Industrial Solution",
+    desc: "Dashboard monitoring transaksi real-time dengan integrasi API bank lokal.",
+    stack: ["Go Lang", "React", "Docker"],
+    icon: Laptop,
+    status: "Stable",
+    color: "text-z-purple"
+  },
+  {
+    title: "Sistem Manajemen Skripsi",
+    category: "Mentorship Program",
+    desc: "Platform manajemen dokumen dan bimbingan dosen-mahasiswa terintegrasi.",
+    stack: ["Laravel", "Blade", "MySQL"],
+    icon: Code2,
+    status: "Active",
+    color: "text-green-400"
+  }
+];
+---
+
+<section id="portfolio" class="py-32 px-6 bg-z-black">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+      <div data-aos="fade-right">
+        <p class="text-z-blue font-black text-[10px] uppercase tracking-[0.5em] mb-4">Proof of Work</p>
+        <h2 class="text-4xl md:text-5xl font-black mb-6 tracking-tighter uppercase leading-[0.9]">
+          Selected <br /> <span class="bg-gradient-to-r from-z-blue to-z-magenta bg-clip-text text-transparent italic">Deployments.</span>
+        </h2>
+      </div>
+      <p class="text-gray-500 font-bold text-[10px] uppercase tracking-[0.2em] max-w-[200px] text-right">
+        Digital assets crafted for performance and scalability.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {projects.map((p, i) => (
+        <div
+          class="bento-card p-8 rounded-[35px] group hover:border-white/20 transition-all duration-500"
+          data-aos="fade-up"
+          data-aos-delay={i * 100}
+        >
+          <div class="flex justify-between items-start mb-12">
+            <div class={`p-4 rounded-2xl bg-white/5 ${p.color} group-hover:scale-110 transition-transform duration-500`}>
+              <p.icon size={28} strokeWidth={1.5} />
+            </div>
+            <div class="flex flex-col items-end">
+              <span class="text-[8px] font-black uppercase tracking-[0.3em] text-gray-600 mb-1">Status</span>
+              <span class={`text-[9px] font-black uppercase tracking-widest ${p.color} flex items-center gap-2 italic`}>
+                <span class={`w-1.5 h-1.5 rounded-full ${p.color.replace('text-', 'bg-')} animate-pulse`}></span>
+                {p.status}
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-z-blue text-[9px] font-black uppercase tracking-[0.4em] mb-3">{p.category}</p>
+            <h3 class="text-2xl font-black text-white mb-4 uppercase tracking-tight group-hover:tracking-wider transition-all duration-500 italic">
+              {p.title}
+            </h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-10 font-medium">
+              {p.desc}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-6 border-t border-white/5 items-center">
+            {p.stack.map(s => (
+              <span class="px-3 py-1 bg-white/5 rounded-lg text-[9px] font-bold text-gray-400 uppercase tracking-tighter group-hover:text-white transition-colors">
+                {s}
+              </span>
+            ))}
+            <div class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity translate-x-4 group-hover:translate-x-0 duration-500">
+               <ChevronRight size={20} class="text-z-blue" />
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-20 text-center" data-aos="zoom-in">
+       <p class="text-gray-600 text-xs font-bold uppercase tracking-widest mb-8 italic">Dan lebih dari 50+ proyek skala kecil hingga menengah lainnya...</p>
+       <div class="inline-block w-24 h-px bg-gradient-to-r from-transparent via-gray-800 to-transparent"></div>
+    </div>
+  </div>
+</section>

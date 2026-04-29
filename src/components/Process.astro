@@ -1,0 +1,48 @@
+---
+const steps = [
+  {
+    no: "01",
+    title: "Discovery & Audit",
+    desc: "Kami menganalisis kebutuhan bisnis atau kurikulum mahasiswa untuk menentukan arah pengembangan yang paling efisien.",
+    color: "text-z-blue"
+  },
+  {
+    no: "02",
+    title: "Elite Crafting",
+    desc: "Proses koding intensif menggunakan teknologi modern. Untuk mahasiswa, sesi mentoring dilakukan secara real-time via Zoom.",
+    color: "text-z-magenta",
+    reverse: true
+  },
+  {
+    no: "03",
+    title: "Handover & Support",
+    desc: "Peluncuran sistem atau simulasi sidang. Kami tidak meninggalkan Anda sendirian; dukungan penuh diberikan pasca-proyek.",
+    color: "text-z-purple"
+  }
+];
+---
+
+<section id="process" class="py-32 px-6 bg-z-black">
+  <div class="max-w-4xl mx-auto text-center mb-24">
+    <h2 class="text-4xl md:text-5xl font-black mb-6 tracking-tighter">OUR BLUEPRINT.</h2>
+    <p class="text-gray-500 uppercase text-[10px] tracking-[0.3em] font-bold">Transformasi ide menjadi produk nyata.</p>
+  </div>
+
+  <div class="max-w-5xl mx-auto relative">
+    <div class="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-z-blue to-transparent hidden md:block"></div>
+
+    <div class="space-y-24">
+      {steps.map((step) => (
+        <div class={`relative flex flex-col md:flex-row items-center gap-12 ${step.reverse ? 'md:flex-row-reverse' : ''}`} data-aos={step.reverse ? "fade-left" : "fade-right"}>
+          <div class="w-20 h-20 rounded-full glass flex items-center justify-center font-black text-2xl z-10 shrink-0 shadow-[0_0_30px_rgba(13,110,253,0.15)]">
+            <span class={step.color}>{step.no}</span>
+          </div>
+          <div class="bento-card p-10 rounded-[30px] flex-1 w-full">
+            <h4 class="text-2xl font-black mb-4 uppercase tracking-tight">{step.title}</h4>
+            <p class="text-gray-400 leading-relaxed text-sm md:text-base">{step.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

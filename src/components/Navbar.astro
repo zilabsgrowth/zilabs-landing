@@ -1,0 +1,29 @@
+---
+const navLinks = [
+  { name: 'Layanan', href: '#services' },
+  { name: 'Proses', href: '#process' },
+  { name: 'Investasi', href: '#pricing' },
+  { name: 'Klien', href: '#testi' },
+];
+---
+
+<nav class="fixed w-full z-[100] top-0 py-6 px-6">
+  <div class="max-w-7xl mx-auto glass rounded-2xl px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3 group cursor-pointer">
+      <div class="w-10 h-10 bg-gradient-to-br from-z-blue to-z-magenta rounded-xl flex items-center justify-center font-extrabold text-white transition-transform group-hover:rotate-12">
+        Z
+      </div>
+      <span class="text-xl font-black tracking-tighter uppercase">ZILABS</span>
+    </div>
+
+    <div class="hidden lg:flex gap-8 text-[9px] font-black uppercase tracking-[0.3em] text-gray-500">
+      {navLinks.map(link => (
+        <a href={link.href} class="hover:text-z-blue transition-all">{link.name}</a>
+      ))}
+    </div>
+
+    <a href="https://wa.me/6281234567890" class="bg-z-blue text-white px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-black transition-all">
+      Mulai Konsultasi
+    </a>
+  </div>
+</nav>

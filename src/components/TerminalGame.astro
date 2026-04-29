@@ -1,0 +1,146 @@
+---
+import { Terminal, Keyboard, Trophy, ShieldCheck } from 'lucide-astro';
+---
+
+<section id="game" class="py-32 px-6 bg-z-black relative overflow-hidden">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12" data-aos="fade-up">
+      <h2 class="text-3xl md:text-5xl font-black mb-4 tracking-tighter uppercase italic text-white">
+        Code <span class="text-z-blue text-glow">Velocity.</span>
+      </h2>
+      <p class="text-gray-500 font-bold text-[10px] tracking-[0.3em] uppercase">Uji kecepatan mengetik syntax kodingmu bersama Zilabs.</p>
+    </div>
+
+    <div class="bento-card rounded-3xl overflow-hidden border-white/10 shadow-2xl" data-aos="zoom-in">
+      <div class="bg-white/5 px-6 py-4 flex items-center justify-between border-b border-white/5">
+        <div class="flex gap-2">
+          <div class="w-3 h-3 rounded-full bg-red-500/40"></div>
+          <div class="w-3 h-3 rounded-full bg-z-blue/40"></div>
+          <div class="w-3 h-3 rounded-full bg-green-500/40"></div>
+        </div>
+        <div class="flex items-center gap-2 text-gray-500 font-mono text-[10px] uppercase tracking-[0.2em] italic">
+          <Keyboard size={14} /> typing-master.sh
+        </div>
+        <div id="wpm-counter" class="text-z-blue font-black font-mono text-xs">WPM: 0</div>
+      </div>
+
+      <div class="relative p-10 bg-[#050505] font-mono text-lg md:text-2xl leading-relaxed min-h-[300px] flex flex-col justify-center overflow-hidden">
+
+        <div id="target-text" class="text-gray-800 absolute inset-0 p-10 flex items-center justify-center text-center select-none">
+          </div>
+
+        <div id="input-display" class="relative z-10 text-center flex flex-wrap justify-center items-center drop-shadow-[0_0_15px_rgba(13,110,253,0.5)]">
+           </div>
+
+        <div id="finish-screen" class="absolute inset-0 bg-z-black/90 backdrop-blur-md flex flex-col items-center justify-center opacity-0 pointer-events-none transition-all duration-500 z-50">
+           <Trophy class="text-z-blue mb-4 animate-bounce" size={48} />
+           <h3 class="text-2xl font-black text-white mb-1 uppercase tracking-tighter">Elite Coder Status!</h3>
+           <p id="final-stats" class="text-z-blue font-mono text-sm mb-6 uppercase tracking-widest"></p>
+           <button onclick="location.reload()" class="px-6 py-3 bg-white text-black font-black text-[10px] uppercase rounded-xl tracking-widest hover:bg-z-blue hover:text-white transition-all">Try Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const snippets = [
+    "const zilabs = new Agency();",
+    "export default function Zilabs()",
+    "git commit -m 'elite koding'",
+    "npm install @tailwindcss/vite",
+    "await buildFuture(ideas);"
+  ];
+
+  let currentSnippet = snippets[Math.floor(Math.random() * snippets.length)];
+  let inputBuffer = "";
+  let startTime: number | null = null;
+  let finished = false;
+
+  const targetDiv = document.getElementById('target-text');
+  const displayDiv = document.getElementById('input-display');
+  const wpmCounter = document.getElementById('wpm-counter');
+  const finishScreen = document.getElementById('finish-screen');
+  const finalStats = document.getElementById('final-stats');
+
+  // Initialize display
+  function updateDisplay() {
+    if (!displayDiv) return;
+    displayDiv.innerHTML = "";
+
+    currentSnippet.split("").forEach((char, i) => {
+      const span = document.createElement("span");
+      span.innerText = char;
+
+      if (i < inputBuffer.length) {
+        if (inputBuffer[i] === char) {
+          span.className = "text-z-blue transition-colors duration-200";
+        } else {
+          span.className = "text-red-500 bg-red-500/10 animate-shake";
+        }
+      } else {
+        span.className = "text-gray-700";
+      }
+
+      // Add blinking cursor to the current character
+      if (i === inputBuffer.length) {
+        span.className += " border-b-2 border-z-blue animate-pulse";
+      }
+
+      displayDiv.appendChild(span);
+    });
+  }
+
+  updateDisplay();
+
+  document.addEventListener('keydown', (e) => {
+    if (finished) return;
+
+    // Start timer on first key
+    if (!startTime) startTime = Date.now();
+
+    if (e.key === 'Backspace') {
+      inputBuffer = inputBuffer.slice(0, -1);
+    } else if (e.key.length === 1) {
+      if (inputBuffer.length < currentSnippet.length) {
+        inputBuffer += e.key;
+      }
+    }
+
+    updateDisplay();
+
+    // Calculate WPM
+    if (startTime) {
+      const timeElapsed = (Date.now() - startTime) / 60000; // in minutes
+      const wordsTyped = inputBuffer.length / 5;
+      const wpm = Math.round(wordsTyped / timeElapsed) || 0;
+      if (wpmCounter) wpmCounter.innerText = `WPM: ${wpm}`;
+    }
+
+    // Check if finished
+    if (inputBuffer === currentSnippet) {
+      finished = true;
+      const totalTime = ((Date.now() - startTime!) / 1000).toFixed(2);
+      const finalWpm = wpmCounter?.innerText;
+
+      if (finishScreen && finalStats) {
+        finalStats.innerText = `${finalWpm} | TIME: ${totalTime}s`;
+        finishScreen.classList.remove('opacity-0', 'pointer-events-none');
+      }
+    }
+  });
+</script>
+
+<style>
+  .text-glow {
+    text-shadow: 0 0 10px rgba(13, 110, 25, 0.5);
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+  }
+  .animate-shake {
+    animation: shake 0.1s ease-in-out infinite;
+  }
+</style>

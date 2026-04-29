@@ -1,0 +1,76 @@
+---
+// Import CSS Global dan AOS (Animate On Scroll)
+import '../styles/global.css';
+import 'aos/dist/aos.css';
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="Zilabs Studio - High-end Digital Agency & IT Mentorship." />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+	</head>
+	<body class="bg-z-black text-slate-50 selection:bg-z-blue selection:text-white antialiased">
+
+		<div
+			id="scroll-progress"
+			class="fixed top-0 left-0 h-1 bg-gradient-to-r from-z-blue via-z-purple to-z-magenta z-[1000] transition-all duration-150 ease-out"
+			style="width: 0%"
+		></div>
+
+		<slot />
+
+		<script>
+			import AOS from 'aos';
+
+			// Inisialisasi Animasi saat Scroll
+			AOS.init({
+				duration: 800,
+				once: true,
+				easing: 'ease-out-quad',
+			});
+
+			// Fungsi Progress Bar
+			window.addEventListener('scroll', () => {
+				const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+				const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+				const scrolled = (winScroll / height) * 100;
+				const progressBar = document.getElementById("scroll-progress");
+				if (progressBar) {
+					progressBar.style.width = scrolled + "%";
+				}
+			});
+		</script>
+
+		<style is:global>
+			/* CSS tambahan agar scrollbar terlihat mewah (Optional) */
+			::-webkit-scrollbar {
+				width: 8px;
+			}
+			::-webkit-scrollbar-track {
+				background: #050505;
+			}
+			::-webkit-scrollbar-thumb {
+				background: #1a1a1a;
+				border-radius: 10px;
+			}
+			::-webkit-scrollbar-thumb:hover {
+				background: #0D6EFD;
+			}
+		</style>
+	</body>
+</html>

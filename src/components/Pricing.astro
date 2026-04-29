@@ -1,0 +1,94 @@
+---
+import { Check, Rocket, BookOpen, Cpu } from 'lucide-astro';
+
+const plans = [
+  {
+    name: "Student Elite",
+    price: "550.000",
+    unit: "/ Sesi",
+    desc: "Bimbingan fundamental IT.",
+    icon: BookOpen,
+    color: "magenta",
+    features: ["Private Zoom Mentoring", "Source Code Explainer", "Support Tugas Akhir"],
+    cta: "Booking Sesi",
+    popular: false
+  },
+  {
+    name: "Business Scale",
+    price: "2.500.000",
+    unit: "/ Paket",
+    desc: "Transformasi digital UMKM.",
+    icon: Rocket,
+    color: "blue",
+    features: ["High-Speed Landing Page", "Domain & Hosting Pro", "WhatsApp Auto-Redirect", "SEO Basic Setup"],
+    cta: "Pilih Paket",
+    popular: true
+  },
+  {
+    name: "Custom System",
+    price: "7.500.000",
+    unit: "/ Start From",
+    desc: "Sistem kustom industri.",
+    icon: Cpu,
+    color: "purple",
+    features: ["Full-Stack Web App", "API & Cloud Integration", "Maintenance 6 Bulan"],
+    cta: "Diskusi Custom",
+    popular: false
+  }
+];
+---
+
+<section id="pricing" class="py-32 px-6 max-w-7xl mx-auto">
+  <div class="text-center mb-20">
+    <h2 class="text-5xl font-black mb-6 tracking-tighter uppercase">Pricing Plans.</h2>
+    <p class="text-gray-500 font-bold text-[10px] tracking-[0.3em] uppercase">Tanpa biaya tersembunyi. Transparansi adalah kunci.</p>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-8 items-stretch">
+    {plans.map((plan) => (
+      <div
+        class={`bento-card p-12 rounded-[40px] flex flex-col justify-between relative overflow-hidden group ${plan.popular ? 'border-z-blue! ring-4 ring-z-blue/10' : ''}`}
+        data-aos="fade-up"
+      >
+        {plan.popular && (
+          <div class="absolute top-0 right-0 bg-z-blue px-6 py-2 text-[10px] font-black uppercase tracking-widest text-white">
+            Paling Populer
+          </div>
+        )}
+
+        <div>
+          <div class={`mb-8 p-3 rounded-2xl inline-block bg-z-${plan.color}/10 text-z-${plan.color}`}>
+            <plan.icon size={32} />
+          </div>
+
+          <h3 class="text-3xl font-black mb-2">{plan.name}</h3>
+          <p class="text-gray-500 text-sm mb-10 italic">{plan.desc}</p>
+
+          <div class="text-4xl font-black mb-10 tracking-tighter">
+            Rp {plan.price} <span class="text-xs font-normal text-gray-500 uppercase">{plan.unit}</span>
+          </div>
+
+          <ul class="space-y-4 text-sm text-gray-400 mb-12">
+            {plan.features.map((feature) => (
+              <li class="flex gap-3 items-start">
+                <Check size={18} class={`text-z-${plan.color} shrink-0`} />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <a
+          href="#"
+          class={`w-full py-4 text-center rounded-xl font-black text-[10px] uppercase tracking-[0.2em] transition-all
+            ${plan.popular
+              ? 'bg-z-blue text-white hover:bg-white hover:text-z-black shadow-lg shadow-z-blue/20'
+              : 'glass hover:bg-z-white hover:text-z-black'
+            }`}
+        >
+          {plan.cta}
+        </a>
+      </div>
+    ))}
+  </div>
+</section>

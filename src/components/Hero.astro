@@ -1,0 +1,67 @@
+---
+import { Code2 } from 'lucide-astro';
+---
+
+<section class="min-h-screen pt-40 pb-20 px-6 relative overflow-hidden flex items-center">
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(13,110,253,0.08)_0%,transparent_70%)]"></div>
+
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center relative z-10">
+    <div data-aos="fade-right">
+      <div class="inline-block px-4 py-1 rounded-full border border-z-blue/20 bg-z-blue/5 text-z-blue text-[10px] font-black uppercase tracking-widest mb-8">
+        High-End Digital Agency
+      </div>
+
+      <h1 class="text-6xl md:text-8xl font-black leading-[0.9] tracking-tighter mb-8">
+        WE BUILD <br />
+        <span class="bg-gradient-to-r from-z-blue via-z-purple to-z-magenta bg-clip-text text-transparent italic">DIGITAL ELITES.</span>
+      </h1>
+
+      <p class="text-gray-400 text-lg md:text-xl max-w-xl mb-12 leading-relaxed">
+        Solusi koding standar industri untuk UMKM dan bimbingan eksklusif bagi mahasiswa IT yang ingin menguasai sistem secara fundamental.
+      </p>
+
+      <div class="flex flex-wrap gap-4">
+        <a href="#pricing" class="px-8 py-4 bg-z-blue rounded-xl font-black text-xs uppercase tracking-widest shadow-xl shadow-z-blue/20 hover:scale-105 transition-transform">
+          Lihat Paket
+        </a>
+        <div class="flex items-center gap-3 px-6 py-4 glass rounded-xl">
+          <div class="flex -space-x-3">
+            {[1, 2].map(() => (
+              <div class="w-8 h-8 rounded-full bg-gray-800 border-2 border-z-black"></div>
+            ))}
+            <div class="w-8 h-8 rounded-full bg-z-blue border-2 border-z-black flex items-center justify-center text-[10px] font-bold">+50</div>
+          </div>
+          <span class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Klien Puas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden lg:block relative" data-aos="zoom-in">
+      <div class="bento-card p-8 rounded-[40px] relative z-10 animate-[float_5s_ease-in-out_infinite]">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="flex gap-1.5">
+            <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+            <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+          </div>
+          <div class="ml-auto text-gray-600 text-xs font-mono tracking-widest flex items-center gap-2">
+            <Code2 size={14} /> zilabs_main.js
+          </div>
+        </div>
+        <pre class="text-z-blue text-sm font-mono leading-loose">
+<span class="text-z-magenta">const</span> zilabs = {'{'}
+  mission: <span class="text-white">"Empower UMKM"</span>,
+  quality: <span class="text-white">"Industrial Grade"</span>,
+  mentoring: <span class="text-white">"Fundamental"</span>,
+  status: <span class="text-green-400">"Accelerating..."</span>
+{'}'};
+
+<span class="text-gray-500">// Building your success</span>
+zilabs.buildFuture();</pre>
+      </div>
+
+      <div class="absolute -top-10 -right-10 w-40 h-40 bg-z-magenta/10 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-z-blue/10 rounded-full blur-3xl"></div>
+    </div>
+  </div>
+</section>

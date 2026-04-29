@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  /* Zilabs Design Tokens */
+  --color-z-blue: #0D6EFD;
+  --color-z-purple: #7B61FF;
+  --color-z-magenta: #D946EF;
+  --color-z-black: #030303;
+
+  --font-jakarta: "Plus Jakarta Sans", sans-serif;
+
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+}
+
+@layer base {
+  body {
+    @apply bg-z-black text-slate-50 font-jakarta overflow-x-hidden selection:bg-z-blue selection:text-white;
+  }
+}
+
+/* Glassmorphism Reusable */
+.glass {
+  background: rgba(15, 15, 20, 0.7);
+  @apply backdrop-blur-md border border-white/5;
+}
+
+/* Bento Grid Card */
+.bento-card {
+  background: linear-gradient(145deg, rgba(20, 20, 25, 0.9), rgba(10, 10, 15, 0.9));
+  @apply border border-white/5 transition-all duration-400 ease-out hover:scale-[1.02] hover:border-z-blue/30;
+}

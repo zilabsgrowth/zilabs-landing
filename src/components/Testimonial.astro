@@ -1,0 +1,56 @@
+---
+import { Instagram, Linkedin, Github } from 'lucide-astro';
+
+const navLinks = [
+  { name: 'Portofolio', href: '#' },
+  { name: 'Layanan', href: '#' },
+  { name: 'Kontak', href: '#' },
+];
+---
+
+<footer class="py-32 px-6 border-t border-white/5 relative overflow-hidden bg-z-black">
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(13,110,253,0.1),transparent)]"></div>
+
+  <div class="max-w-7xl mx-auto text-center relative z-10">
+    <div data-aos="zoom-y-out">
+      <h2 class="text-6xl md:text-[8rem] font-black mb-16 tracking-tighter leading-none uppercase">
+        Let's <span class="bg-gradient-to-r from-z-blue to-z-magenta bg-clip-text text-transparent">Talk.</span>
+      </h2>
+      <a href="https://wa.me/6281234567890" class="inline-block px-12 py-6 bg-white text-black rounded-2xl font-black text-xs uppercase tracking-[0.3em] hover:bg-z-blue hover:text-white transition-all shadow-2xl hover:scale-105 active:scale-95">
+        Start Your Journey
+      </a>
+    </div>
+
+    <div class="mt-40 grid md:grid-cols-3 gap-12 text-left border-t border-white/5 pt-20">
+      <div>
+        <div class="flex items-center gap-2 mb-6">
+          <div class="w-6 h-6 bg-z-blue rounded flex items-center justify-center text-[10px] font-black text-white">Z</div>
+          <span class="font-black text-white tracking-widest text-sm uppercase">Zilabs Studio</span>
+        </div>
+        <p class="text-gray-600 text-[10px] leading-relaxed uppercase font-bold tracking-[0.2em] max-w-xs">
+          Pusat akselerasi teknologi untuk bisnis dan pendidikan di Indonesia.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <p class="text-white font-bold text-[10px] uppercase tracking-widest mb-4">Navigasi</p>
+        {navLinks.map(link => (
+          <a href={link.href} class="text-gray-600 text-[10px] uppercase font-bold tracking-widest hover:text-z-blue transition-colors">{link.name}</a>
+        ))}
+      </div>
+
+      <div>
+        <p class="text-white font-bold text-[10px] uppercase tracking-widest mb-4">Sosial Media</p>
+        <div class="flex gap-6">
+          <Instagram size={20} class="text-gray-600 hover:text-z-blue cursor-pointer transition-colors" />
+          <Linkedin size={20} class="text-gray-600 hover:text-z-blue cursor-pointer transition-colors" />
+          <Github size={20} class="text-gray-600 hover:text-z-blue cursor-pointer transition-colors" />
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-20 text-[9px] text-gray-700 font-bold uppercase tracking-[0.5em]">
+      © 2026 ZILABS STUDIO — ALL RIGHTS RESERVED.
+    </p>
+  </div>
+</footer>

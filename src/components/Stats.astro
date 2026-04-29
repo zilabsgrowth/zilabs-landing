@@ -1,0 +1,19 @@
+---
+const stats = [
+  { label: "Proyek Selesai", value: "120+", color: "text-white" },
+  { label: "Skor Kepuasan", value: "98%", color: "text-z-blue" },
+  { label: "Negara Terjangkau", value: "5+", color: "text-white" },
+  { label: "Dukungan Teknis", value: "24/7", color: "text-z-magenta" },
+];
+---
+
+<section class="py-20 border-y border-white/5 bg-z-black">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12">
+    {stats.map((stat, index) => (
+      <div class="text-center" data-aos="fade-up" data-aos-delay={index * 100}>
+        <h3 class={`text-4xl font-black mb-2 ${stat.color}`}>{stat.value}</h3>
+        <p class="text-[10px] text-gray-500 font-black uppercase tracking-widest">{stat.label}</p>
+      </div>
+    ))}
+  </div>
+</section>
